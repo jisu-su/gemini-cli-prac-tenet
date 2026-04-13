@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TENET - Fan Site</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1><a href="{{ url_for('index') }}">TENET</a></h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="{{ url_for('introduction') }}">영화 소개</a></li>
+            <li><a href="{{ url_for('cast') }}">감독/배우 소개</a></li>
+            <li><a href="{{ url_for('soundtrack_page') }}">사운드트랙</a></li>
+            <li><a href="{{ url_for('gallery') }}">갤러리</a></li>
+            <li><a href="{{ url_for('forum') }}">생각 공유</a></li>
+        </ul>
+    </nav>
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+    <footer>
+        <p>&copy; 2026 TENET Fan Site. All rights reserved.</p>
+    </footer>
+</body>
+</html>

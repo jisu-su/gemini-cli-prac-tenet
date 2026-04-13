@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% block content %}
+<style>
+    .intro-container {
+        display: flex;
+        gap: 30px;
+        align-items: flex-start;
+    }
+    .intro-poster {
+        flex: 1;
+        max-width: 400px; /* Poster width */
+    }
+    .intro-poster img {
+        width: 100%;
+        aspect-ratio: 2 / 3; /* Common movie poster ratio */
+        object-fit: cover;
+        border-radius: 8px;
+        border: 3px solid #444;
+    }
+    .intro-description {
+        flex: 2;
+    }
+</style>
+
+<section class="content-section">
+    <h2>{{ info.title }}</h2>
+    <div class="intro-container">
+        <div class="intro-poster">
+            <img src="{{ info.poster_url }}" alt="Tenet Poster">
+        </div>
+        <div class="intro-description">
+            <h3>줄거리</h3>
+            <p>{{ info.description }}</p>
+        </div>
+    </div>
+</section>
+
+<section class="content-section">
+    <h2>영화 예고편</h2>
+    <div class="video-container">
+        <iframe src="{{ info.trailer_url }}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+</section>
+{% endblock %}

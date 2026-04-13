@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TENET</title>
+    <style>
+        @keyframes wave {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body {
+            background: linear-gradient(-45deg, #000000, #1c0000, #00152d, #000000);
+            background-size: 400% 400%;
+            animation: wave 15s ease infinite;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .title-container {
+            text-align: center;
+        }
+
+        .title-container a {
+            font-size: 10vw;
+            color: #fff;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1.5vw;
+            font-weight: bold;
+            text-shadow: 
+                0 0 5px #fff,
+                0 0 10px #fff,
+                0 0 20px #c00, /* Red */
+                0 0 30px #c00,
+                0 0 40px #005a9c, /* Blue */
+                0 0 50px #005a9c;
+            transition: text-shadow 0.5s ease;
+        }
+
+        .title-container a:hover {
+            text-shadow: 
+                0 0 10px #fff,
+                0 0 20px #fff,
+                0 0 30px #c00,
+                0 0 40px #c00,
+                0 0 50px #005a9c,
+                0 0 60px #005a9c;
+            animation: flicker 1.5s infinite alternate;
+        }
+        
+        @keyframes flicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% {
+                text-shadow:
+                    0 0 4px #fff,
+                    0 0 11px #fff,
+                    0 0 19px #fff,
+                    0 0 40px rgb(31, 30, 31),
+                    0 0 80px rgb(31, 30, 31),
+                    0 0 90px rgb(31, 30, 31),
+                    0 0 100px rgb(31, 30, 31),
+                    0 0 150px rgb(31, 30, 31);
+            }
+            20%, 24%, 55% {        
+                text-shadow: none;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="title-container">
+        <a href="{{ url_for('introduction') }}">TENET</a>
+    </div>
+</body>
+</html>

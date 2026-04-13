@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+{% block content %}
+<style>
+    .track-list {
+        list-style-type: none;
+        padding: 0;
+        columns: 2;
+        -webkit-columns: 2;
+        -moz-columns: 2;
+    }
+    .track-list li {
+        background-color: #333;
+        margin-bottom: 10px;
+        padding: 15px;
+        border-radius: 5px;
+        border-left: 5px solid #005a9c; /* Blue */
+        transition: transform 0.2s;
+    }
+    .track-list li:hover {
+        transform: translateX(5px);
+        background-color: #444;
+    }
+    .album-cover {
+        display: block;
+        margin: 0 auto 30px auto;
+        width: 300px;
+        height: 300px;
+        border-radius: 8px;
+        border: 3px solid #555;
+    }
+</style>
+
+<section class="content-section">
+    <h2>영화 사운드트랙 (OST)</h2>
+    <img src="{{ info.cover_url }}" alt="Tenet OST Cover" class="album-cover">
+    <p>Ludwig Göransson이 작곡한 '테넷'의 사운드트랙은 영화의 시간을 넘나드는 복잡한 서사와 완벽하게 어우러집니다.</p>
+    <ul class="track-list">
+        {% for track in tracks %}
+        <li>{{ track }}</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

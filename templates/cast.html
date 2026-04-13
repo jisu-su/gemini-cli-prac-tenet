@@ -1,0 +1,70 @@
+{% extends "layout.html" %}
+{% block content %}
+<style>
+    .cast-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 30px;
+        text-align: center;
+    }
+    .cast-member img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid #444;
+        transition: border-color 0.3s;
+    }
+    .cast-member img:hover {
+        border-color: #c00; /* Red */
+    }
+    .cast-member h4 {
+        margin-top: 15px;
+        color: #f0f0f0;
+        margin-bottom: 5px;
+    }
+    .cast-member p {
+        color: #0099ff; /* Light Blue for role */
+        font-weight: bold;
+        margin-top: 0;
+    }
+    .director-section {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        margin-bottom: 50px;
+        background-color: #333;
+        padding: 20px;
+        border-radius: 8px;
+    }
+    .director-section img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+    }
+</style>
+
+<section class="content-section">
+    <h2>감독 소개</h2>
+    <div class="director-section">
+        <img src="{{ cast.director.image_url }}" alt="{{ cast.director.name }}">
+        <div>
+            <h3>{{ cast.director.name }}</h3>
+            <p>{{ cast.director.bio }}</p>
+        </div>
+    </div>
+</section>
+
+<section class="content-section">
+    <h2>주요 출연진</h2>
+    <div class="cast-grid">
+        {% for actor in cast.actors %}
+        <div class="cast-member">
+            <img src="{{ actor.image_url }}" alt="{{ actor.name }}">
+            <h4>{{ actor.name }}</h4>
+            <p>{{ actor.role }} 역</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
